@@ -1,0 +1,264 @@
+import { PUBLIC_PROJECTS } from "./data/projects.js";
+
+const grid = document.getElementById("projects-grid");
+const statusEl = document.getElementById("results-status");
+const searchInput = document.getElementById("project-search");
+const filterItems = Array.from(document.querySelectorAll(".filter-tabs li"));
+const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+
+const projectDialog = document.getElementById("project-dialog");
+const dialogTitle = document.getElementById("dialog-title");
+const dialogSubtitle = document.getElementById("dialog-subtitle");
+const dialogSummary = document.getElementById("dialog-summary");
+const dialogStack = document.getElementById("dialog-stack");
+const dialogHighlights = document.getElementById("dialog-highlights");
+const dialogRepoLink = document.getElementById("dialog-repo-link");
+
+const resumeDialog = document.getElementById("resume-dialog");
+const openResumeBtn = document.getElementById("open-resume-btn");
+const motionToggle = document.getElementById("motion-toggle");
+const copyEmailBtn = document.getElementById("copy-email-btn");
+const copyStatus = document.getElementById("copy-status");
+
+let activeCategory = "all";
+let searchQuery = "";
+let motionPaused = false;
+
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
+    return false;
+  }
+  const probe = document.createElement("div");
+  probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = "none";
+  supportsDisplayTransition = getComputedStyle(probe).display === "block";
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return Boolean(window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay());
+}
+
+async function closeTopLayer(element) {
+  if (!element?.open) return;
+  if (!supportsTopLayerExit()) {
+    element.setAttribute("data-closing", "");
+    const animations = element.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((anim) => anim.finished)),
+        new Promise((resolve) => setTimeout(resolve, 400)),
+      ]);
+    }
+    if (!element.hasAttribute("data-closing")) return;
+    element.removeAttribute("data-closing");
+  }
+  element.close();
+}
+
+function wireDialog(dialog) {
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeTopLayer(dialog);
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) {
+      closeTopLayer(dialog);
+    }
+  });
+  dialog.querySelectorAll("[data-close-dialog]").forEach((btn) => {
+    btn.addEventListener("click", () => closeTopLayer(dialog));
+  });
+}
+
+wireDialog(projectDialog);
+wireDialog(resumeDialog);
+
+function createProjectCard(project) {
+  const card = document.createElement("article");
+  card.className = "project-card";
+
+  const top = document.createElement("div");
+  top.className = `cassette-top cassette-top--${project.accent}`;
+
+  const titleWrap = document.createElement("div");
+  titleWrap.className = "cassette-title-wrap";
+
+  const title = document.createElement("h3");
+  title.className = "cassette-title";
+  title.textContent = project.name;
+
+  const cat = document.createElement("span");
+  cat.className = "cassette-cat";
+  cat.textContent = project.categoryLabel;
+
+  titleWrap.append(title, cat);
+
+  const reel = document.createElement("div");
+  reel.className = "cassette-reel";
+  reel.setAttribute("aria-hidden", "true");
+  reel.innerHTML = '<span class="reel-hole"></span><span class="reel-hole"></span>';
+
+  top.append(titleWrap, reel);
+
+  const body = document.createElement("div");
+  body.className = "project-body";
+
+  const tagline = document.createElement("p");
+  tagline.className = "project-tagline";
+  tagline.textContent = project.tagline;
+
+  const summary = document.createElement("p");
+  summary.className = "project-summary";
+  summary.textContent = project.summary;
+
+  const stackList = document.createElement("ul");
+  stackList.className = "stack-pills";
+  for (const tag of project.stack) {
+    const li = document.createElement("li");
+    li.className = "stack-pill";
+    li.textContent = tag;
+    stackList.appendChild(li);
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "card-actions";
+
+  const detailsBtn = document.createElement("button");
+  detailsBtn.type = "button";
+  detailsBtn.className = "btn btn--sm btn--marigold";
+  detailsBtn.textContent = "Inspect Details";
+  detailsBtn.setAttribute("aria-label", `Inspect details for ${project.name}`);
+  detailsBtn.addEventListener("click", () => openProjectModal(project));
+
+  const repoLink = document.createElement("a");
+  repoLink.className = "btn btn--sm";
+  repoLink.href = project.url;
+  repoLink.target = "_blank";
+  repoLink.rel = "noopener noreferrer";
+  repoLink.textContent = "GitHub";
+  repoLink.setAttribute("aria-label", `Open ${project.name} repository on GitHub`);
+
+  actions.append(detailsBtn, repoLink);
+  body.append(tagline, summary, stackList, actions);
+  card.append(top, body);
+  return card;
+}
+
+function openProjectModal(project) {
+  dialogTitle.textContent = project.name;
+  dialogSubtitle.textContent = `${project.categoryLabel} — ${project.tagline}`;
+  dialogSummary.textContent = project.summary;
+
+  dialogStack.replaceChildren();
+  for (const tag of project.stack) {
+    const li = document.createElement("li");
+    li.className = "stack-pill";
+    li.textContent = tag;
+    dialogStack.appendChild(li);
+  }
+
+  dialogHighlights.replaceChildren();
+  for (const item of project.highlights) {
+    const li = document.createElement("li");
+    li.textContent = item;
+    dialogHighlights.appendChild(li);
+  }
+
+  dialogRepoLink.href = project.url;
+  projectDialog.showModal();
+}
+
+function renderProjects() {
+  const q = searchQuery.trim().toLowerCase();
+  const matches = PUBLIC_PROJECTS.filter((project) => {
+    const catOk = activeCategory === "all" || project.category === activeCategory;
+    if (!catOk) return false;
+    if (!q) return true;
+    const haystack = [
+      project.name,
+      project.repo,
+      project.tagline,
+      project.summary,
+      project.categoryLabel,
+      ...project.stack,
+    ]
+      .join(" ")
+      .toLowerCase();
+    return haystack.includes(q);
+  });
+
+  grid.replaceChildren(...matches.map(createProjectCard));
+  statusEl.textContent = `Showing ${matches.length} of ${PUBLIC_PROJECTS.length} public GitHub repositories`;
+}
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    activeCategory = btn.dataset.category || "all";
+    filterItems.forEach((item) => {
+      const isMatch = item.contains(btn);
+      item.classList.toggle("is-active", isMatch);
+    });
+    filterButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button === btn));
+    });
+    renderProjects();
+  });
+});
+
+searchInput.addEventListener("input", (event) => {
+  searchQuery = event.target.value;
+  renderProjects();
+});
+
+// Wire interactive patchbay modules in hero SVG
+document.querySelectorAll("[data-patch-repo]").forEach((node) => {
+  const trigger = () => {
+    const repoKey = node.getAttribute("data-patch-repo");
+    const found = PUBLIC_PROJECTS.find((p) => p.repo === repoKey);
+    if (found) openProjectModal(found);
+  };
+  node.addEventListener("click", trigger);
+  node.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") trigger();
+    if (event.key === " ") event.preventDefault();
+  });
+  node.addEventListener("keyup", (event) => {
+    if (event.key === " ") trigger();
+  });
+});
+
+// Resume modal trigger
+openResumeBtn.addEventListener("click", () => {
+  resumeDialog.showModal();
+});
+
+// Global motion pause toggle (WCAG 2.2.2)
+motionToggle.addEventListener("click", () => {
+  motionPaused = !motionPaused;
+  document.body.classList.toggle("is-paused", motionPaused);
+  document.querySelectorAll("svg").forEach((svg) => {
+    if (typeof svg.pauseAnimations === "function") {
+      motionPaused ? svg.pauseAnimations() : svg.unpauseAnimations();
+    }
+  });
+  motionToggle.textContent = motionPaused ? "Play Motion" : "Pause Motion";
+});
+
+// Copy email utility
+copyEmailBtn.addEventListener("click", async () => {
+  const email = "niteshben01@gmail.com";
+  try {
+    await navigator.clipboard.writeText(email);
+    copyStatus.textContent = `Copied ${email} to clipboard.`;
+  } catch {
+    copyStatus.textContent = `Email: ${email}`;
+  }
+});
+
+renderProjects();

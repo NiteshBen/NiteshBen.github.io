@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">Data Storytelling &amp; Differential Privacy SVG</title>
+  <desc id="desc">Riso Studio animated illustration for Agentic Data Storyteller, SynthoTab, Remote Job Market Analyzer, and Resume-JD Matcher.</desc>
+  <defs>
+    <pattern id="grid-bi" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#E8DFCF" stroke-width="1"/>
+    </pattern>
+    <style>
+      .bar {
+        transform-box: fill-box;
+        transform-origin: bottom;
+        animation: barBounce 2.8s ease-in-out infinite;
+      }
+      .bar-1 { animation-delay: 0s; }
+      .bar-2 { animation-delay: 0.2s; }
+      .bar-3 { animation-delay: 0.4s; }
+      .bar-4 { animation-delay: 0.6s; }
+      .bar-5 { animation-delay: 0.8s; }
+      .trend-line {
+        fill: none;
+        stroke: #18181B;
+        stroke-width: 2.5;
+        stroke-dasharray: 220;
+        stroke-dashoffset: 220;
+        animation: drawTrend 2.8s ease-in-out infinite alternate;
+      }
+      .shield-pulse {
+        transform-box: fill-box;
+        transform-origin: center;
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      svg:hover .shield-pulse {
+        transform: scale(1.08) rotate(-4deg);
+      }
+      @keyframes barBounce {
+        0%, 100% { transform: scaleY(0.88); }
+        50% { transform: scaleY(1.04); }
+      }
+      @keyframes drawTrend {
+        0% { stroke-dashoffset: 200; }
+        100% { stroke-dashoffset: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bar, .trend-line { animation: none; stroke-dashoffset: 0; }
+      }
+    </style>
+  </defs>
+
+  <rect x="8" y="8" width="404" height="244" rx="14" fill="#18181B"/>
+  <rect x="3" y="3" width="404" height="244" rx="14" fill="#FAF5EB" stroke="#18181B" stroke-width="2.5"/>
+  <rect x="5" y="5" width="400" height="240" rx="12" fill="url(#grid-bi)"/>
+
+  <!-- Header -->
+  <rect x="18" y="16" width="176" height="26" rx="13" fill="#1D4ED8" stroke="#18181B" stroke-width="2"/>
+  <text x="106" y="33" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">DATA STORYTELLING &amp; BI</text>
+
+  <rect x="272" y="16" width="120" height="26" rx="6" fill="#D1FAE5" stroke="#18181B" stroke-width="2"/>
+  <text x="332" y="33" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#065F46">|r| &gt;= 0.45</text>
+
+  <!-- Chart Card -->
+  <rect x="22" y="58" width="232" height="128" rx="10" fill="#18181B"/>
+  <rect x="18" y="54" width="232" height="128" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5"/>
+  <line x1="34" y1="162" x2="234" y2="162" stroke="#18181B" stroke-width="2"/>
+  <rect class="bar bar-1" x="44" y="118" width="24" height="44" rx="4" fill="#1D4ED8" stroke="#18181B" stroke-width="2"/>
+  <rect class="bar bar-2" x="80" y="96" width="24" height="66" rx="4" fill="#FF5A36" stroke="#18181B" stroke-width="2"/>
+  <rect class="bar bar-3" x="116" y="108" width="24" height="54" rx="4" fill="#FBBF24" stroke="#18181B" stroke-width="2"/>
+  <rect class="bar bar-4" x="152" y="78" width="24" height="84" rx="4" fill="#059669" stroke="#18181B" stroke-width="2"/>
+  <rect class="bar bar-5" x="188" y="88" width="24" height="74" rx="4" fill="#1D4ED8" stroke="#18181B" stroke-width="2"/>
+  <path class="trend-line" d="M 56 108 L 92 86 L 128 96 L 164 68 L 200 76"/>
+  <circle cx="164" cy="68" r="4.5" fill="#FF5A36" stroke="#18181B" stroke-width="1.8"/>
+
+  <!-- SynthoTab Privacy Badge -->
+  <g class="shield-pulse">
+    <rect x="268" y="54" width="124" height="128" rx="10" fill="#FEF3C7" stroke="#18181B" stroke-width="2.5"/>
+    <path d="M330 74 L356 84 L356 110 C356 128 330 142 330 142 C330 142 304 128 304 110 L304 84 Z" fill="#059669" stroke="#18181B" stroke-width="2.5"/>
+    <text x="330" y="111" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">(ε, δ)</text>
+    <text x="330" y="164" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" fill="#18181B">SynthoTab DP</text>
+  </g>
+
+  <!-- Bottom Tags -->
+  <rect x="18" y="198" width="160" height="30" rx="8" fill="#DBEAFE" stroke="#18181B" stroke-width="2"/>
+  <text x="98" y="217" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10.5" font-weight="700" fill="#18181B">Agentic Data Storyteller</text>
+
+  <rect x="186" y="198" width="100" height="30" rx="8" fill="#FFE4DE" stroke="#18181B" stroke-width="2"/>
+  <text x="236" y="217" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10.5" font-weight="700" fill="#18181B">JD Matcher</text>
+
+  <rect x="294" y="198" width="98" height="30" rx="8" fill="#D1FAE5" stroke="#18181B" stroke-width="2"/>
+  <text x="343" y="217" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10.5" font-weight="700" fill="#18181B">Job Market</text>
+</svg>
