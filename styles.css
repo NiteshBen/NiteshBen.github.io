@@ -266,7 +266,7 @@ code,
 
 .btn--tangerine {
   background: var(--tangerine);
-  color: #fff;
+  color: var(--ink);
 }
 
 .btn--marigold {
@@ -276,6 +276,11 @@ code,
 
 .btn--cobalt {
   background: var(--cobalt);
+  color: #fff;
+}
+
+.btn--emerald {
+  background: #047857;
   color: #fff;
 }
 
@@ -304,7 +309,7 @@ code,
   gap: 8px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: var(--emerald);
+  background: #047857;
   color: #fff;
   border: 2px solid var(--ink);
   box-shadow: var(--shadow-sm);
@@ -643,10 +648,23 @@ code,
 }
 
 .cassette-top--cobalt { background: var(--cobalt); color: #fff; }
-.cassette-top--tangerine { background: var(--tangerine); color: #fff; }
-.cassette-top--emerald { background: var(--emerald); color: #fff; }
+.cassette-top--tangerine { background: var(--tangerine); color: var(--ink); }
+.cassette-top--emerald { background: #047857; color: #fff; }
 .cassette-top--marigold { background: var(--marigold); color: var(--ink); }
 .cassette-top--indigo { background: var(--indigo); color: #fff; }
+
+.flagship-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.68rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
 
 .cassette-title-wrap {
   min-width: 0;
@@ -760,9 +778,14 @@ code,
   }
 }
 
-.exp-card:hover {
+.exp-card:hover,
+.exp-card.is-highlighted {
   transform: translate(-2px, -4px);
   box-shadow: var(--shadow-md);
+}
+
+.exp-card.is-highlighted {
+  background: var(--marigold-soft);
 }
 
 .exp-date {
@@ -1008,9 +1031,30 @@ dialog.riso-dialog[open]:where(:not([data-closing]))::backdrop {
   to { transform: translateX(-50%); }
 }
 
+@media (max-width: 1140px) {
+  .status-led {
+    display: none;
+  }
+}
+
 @media (max-width: 960px) {
   .hero {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    position: static;
+  }
+  .status-led {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-headline {
+    min-block-size: 4.5em;
   }
 }
 

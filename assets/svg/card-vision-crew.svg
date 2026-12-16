@@ -1,33 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="100%" height="100%" role="img" aria-labelledby="title desc">
-  <title id="title">Offline Vision &amp; CrewAI Pipeline SVG</title>
-  <desc id="desc">Riso Studio animated illustration for Offline Face Finder and CrewAI Research &amp; Content Team.</desc>
+<svg id="svg-card-vision" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="100%" height="100%" role="img" aria-labelledby="vision-title vision-desc">
+  <title id="vision-title">Offline Vision &amp; CrewAI Pipeline SVG</title>
+  <desc id="vision-desc">Riso Studio animated illustration for Offline Face Finder and CrewAI Research &amp; Content Team.</desc>
   <defs>
     <pattern id="grid-vc" width="16" height="16" patternUnits="userSpaceOnUse">
       <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#E8DFCF" stroke-width="1"/>
     </pattern>
     <style>
-      .scan-beam {
-        animation: scanSweep 2.4s ease-in-out infinite alternate;
+      #svg-card-vision .scan-beam {
+        @media (prefers-reduced-motion: no-preference) {
+          animation: visionScanSweep 2.4s ease-in-out infinite alternate;
+        }
       }
-      .crew-flow {
+      #svg-card-vision .crew-flow {
         stroke-dasharray: 5 5;
-        animation: crewDash 1.2s linear infinite;
+        @media (prefers-reduced-motion: no-preference) {
+          animation: visionCrewDash 1.2s linear infinite;
+        }
       }
-      .doc-pop {
-        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      #svg-card-vision .doc-pop {
+        @media (prefers-reduced-motion: no-preference) {
+          transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
       }
-      svg:hover .doc-pop {
+      #svg-card-vision:hover .doc-pop {
         transform: translateY(-4px) rotate(2deg);
       }
-      @keyframes scanSweep {
+      @keyframes visionScanSweep {
         0% { transform: translateY(0px); }
         100% { transform: translateY(72px); }
       }
-      @keyframes crewDash {
+      @keyframes visionCrewDash {
         to { stroke-dashoffset: -20; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .scan-beam, .crew-flow { animation: none; }
       }
     </style>
   </defs>
@@ -36,47 +39,40 @@
   <rect x="3" y="3" width="404" height="244" rx="14" fill="#FAF5EB" stroke="#18181B" stroke-width="2.5"/>
   <rect x="5" y="5" width="400" height="240" rx="12" fill="url(#grid-vc)"/>
 
-  <!-- Header -->
-  <rect x="18" y="16" width="192" height="26" rx="13" fill="#059669" stroke="#18181B" stroke-width="2"/>
+  <rect x="18" y="16" width="192" height="26" rx="13" fill="#047857" stroke="#18181B" stroke-width="2"/>
   <text x="114" y="33" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">OFFLINE VISION &amp; CREWAI</text>
 
   <rect x="276" y="16" width="116" height="26" rx="6" fill="#FFE4DE" stroke="#18181B" stroke-width="2"/>
   <text x="334" y="33" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" fill="#9A3412">100% LOCAL</text>
 
-  <!-- Left: Offline Face Finder Reticle -->
   <rect x="22" y="58" width="166" height="128" rx="10" fill="#18181B"/>
   <rect x="18" y="54" width="166" height="128" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5"/>
-  <!-- Corner brackets -->
   <path d="M 48 82 L 48 70 L 60 70 M 142 70 L 154 70 L 154 82 M 48 144 L 48 156 L 60 156 M 142 156 L 154 156 L 154 144" fill="none" stroke="#FF5A36" stroke-width="3" stroke-linecap="round"/>
-  <!-- Face geometry -->
   <circle cx="101" cy="113" r="28" fill="#FEF3C7" stroke="#18181B" stroke-width="2"/>
   <circle cx="91" cy="108" r="3.2" fill="#18181B"/>
   <circle cx="111" cy="108" r="3.2" fill="#18181B"/>
   <path d="M 92 124 Q 101 131 110 124" fill="none" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
-  <!-- Scanning Laser -->
   <g class="scan-beam">
     <line x1="54" y1="78" x2="148" y2="78" stroke="#1D4ED8" stroke-width="2.8" stroke-linecap="round"/>
     <rect x="54" y="74" width="94" height="8" fill="#1D4ED8" opacity="0.18"/>
   </g>
   <text x="101" y="172" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#18181B">OpenCV DNN + SQLite</text>
 
-  <!-- Right: CrewAI Dual Agent Flow -->
   <rect x="200" y="54" width="192" height="128" rx="10" fill="#DBEAFE" stroke="#18181B" stroke-width="2.5"/>
   <rect x="216" y="72" width="70" height="38" rx="8" fill="#1D4ED8" stroke="#18181B" stroke-width="2"/>
   <text x="251" y="95" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF">Researcher</text>
 
   <path class="crew-flow" d="M 288 91 L 310 91" fill="none" stroke="#18181B" stroke-width="2.2"/>
   <rect x="312" y="72" width="64" height="38" rx="8" fill="#FF5A36" stroke="#18181B" stroke-width="2"/>
-  <text x="344" y="95" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF">Writer</text>
+  <text x="344" y="95" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10.5" font-weight="800" fill="#18181B">Writer</text>
 
   <g class="doc-pop">
     <rect x="234" y="124" width="124" height="44" rx="8" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
     <line x1="246" y1="138" x2="344" y2="138" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
-    <line x1="246" y1="148" x2="324" y2="148" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="246" y1="148" x2="324" y2="148" stroke="#047857" stroke-width="2.5" stroke-linecap="round"/>
     <line x1="246" y1="158" x2="306" y2="158" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
   </g>
 
-  <!-- Bottom Tags -->
   <rect x="18" y="198" width="166" height="30" rx="8" fill="#FFE4DE" stroke="#18181B" stroke-width="2"/>
   <text x="101" y="217" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" fill="#18181B">Offline Face Finder</text>
 

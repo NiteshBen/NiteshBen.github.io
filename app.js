@@ -13,12 +13,15 @@ const dialogSummary = document.getElementById("dialog-summary");
 const dialogStack = document.getElementById("dialog-stack");
 const dialogHighlights = document.getElementById("dialog-highlights");
 const dialogRepoLink = document.getElementById("dialog-repo-link");
+const dialogDemoLink = document.getElementById("dialog-demo-link");
 
 const motionToggle = document.getElementById("motion-toggle");
+const replayTypingBtn = document.getElementById("replay-typing-btn");
 const copyEmailBtn = document.getElementById("copy-email-btn");
 const copyStatus = document.getElementById("copy-status");
 const typedHeadline = document.getElementById("typed-headline");
 const typeCaret = document.getElementById("type-caret");
+const patchbayStatus = document.getElementById("patchbay-status");
 
 let activeCategory = "all";
 let searchQuery = "";
@@ -97,6 +100,13 @@ function createProjectCard(project) {
   cat.className = "cassette-cat";
   cat.textContent = project.categoryLabel;
 
+  if (project.featured) {
+    const flagship = document.createElement("span");
+    flagship.className = "flagship-tag mono";
+    flagship.textContent = "FLAGSHIP";
+    cat.append(" ", flagship);
+  }
+
   titleWrap.append(title, cat);
 
   const reel = document.createElement("div");
@@ -144,7 +154,18 @@ function createProjectCard(project) {
   repoLink.textContent = "GitHub";
   repoLink.setAttribute("aria-label", `Open ${project.name} repository on GitHub`);
 
-  actions.append(detailsBtn, repoLink);
+  if (project.liveUrl) {
+    const demoLink = document.createElement("a");
+    demoLink.className = "btn btn--sm btn--emerald";
+    demoLink.href = project.liveUrl;
+    demoLink.target = "_blank";
+    demoLink.rel = "noopener noreferrer";
+    demoLink.textContent = "Live Demo \u2197";
+    demoLink.setAttribute("aria-label", `Open live demo for ${project.name}`);
+    actions.append(detailsBtn, demoLink, repoLink);
+  } else {
+    actions.append(detailsBtn, repoLink);
+  }
   body.append(tagline, summary, stackList, actions);
   card.append(top, body);
   return card;
@@ -171,6 +192,14 @@ function openProjectModal(project) {
   }
 
   dialogRepoLink.href = project.url;
+  if (dialogDemoLink) {
+    if (project.liveUrl) {
+      dialogDemoLink.href = project.liveUrl;
+      dialogDemoLink.hidden = false;
+    } else {
+      dialogDemoLink.hidden = true;
+    }
+  }
   projectDialog.showModal();
 }
 
@@ -216,13 +245,40 @@ searchInput.addEventListener("input", (event) => {
   renderProjects();
 });
 
-// Wire interactive patchbay modules in hero SVG
+// Wire interactive patchbay modules & cable highlighting in hero SVG
+const cableEls = Array.from(document.querySelectorAll("[data-cable-pair]"));
+
+function highlightPatchbayModule(repoKey) {
+  if (!repoKey) {
+    cableEls.forEach((el) => el.classList.remove("cable-dim", "cable-active"));
+    if (patchbayStatus) {
+      patchbayStatus.textContent =
+        "Tip: Hover rotary knobs to spin them, or click any patchbay module to inspect its repository details.";
+    }
+    return;
+  }
+  const project = PUBLIC_PROJECTS.find((p) => p.repo === repoKey);
+  cableEls.forEach((el) => {
+    const pairs = (el.getAttribute("data-cable-pair") || "").split(",");
+    const matched = pairs.includes(repoKey);
+    el.classList.toggle("cable-active", matched);
+    el.classList.toggle("cable-dim", !matched);
+  });
+  if (patchbayStatus && project) {
+    patchbayStatus.textContent = `[PATCH ACTIVE] ${project.name}: ${project.tagline}`;
+  }
+}
+
 document.querySelectorAll("[data-patch-repo]").forEach((node) => {
+  const repoKey = node.getAttribute("data-patch-repo");
   const trigger = () => {
-    const repoKey = node.getAttribute("data-patch-repo");
     const found = PUBLIC_PROJECTS.find((p) => p.repo === repoKey);
     if (found) openProjectModal(found);
   };
+  node.addEventListener("mouseenter", () => highlightPatchbayModule(repoKey));
+  node.addEventListener("mouseleave", () => highlightPatchbayModule(null));
+  node.addEventListener("focus", () => highlightPatchbayModule(repoKey));
+  node.addEventListener("blur", () => highlightPatchbayModule(null));
   node.addEventListener("click", trigger);
   node.addEventListener("keydown", (event) => {
     if (event.key === "Enter") trigger();
@@ -231,6 +287,43 @@ document.querySelectorAll("[data-patch-repo]").forEach((node) => {
   node.addEventListener("keyup", (event) => {
     if (event.key === " ") trigger();
   });
+});
+
+// Wire interactive milestones in Career Timeline SVG
+document.querySelectorAll("[data-exp-target]").forEach((node) => {
+  const jumpToMilestone = () => {
+    const targetId = node.getAttribute("data-exp-target");
+    const targetEl = targetId ? document.getElementById(targetId) : null;
+    if (!targetEl) return;
+    targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (targetEl.classList.contains("exp-card")) {
+      document.querySelectorAll(".exp-card.is-highlighted").forEach((c) => {
+        c.classList.remove("is-highlighted");
+      });
+      targetEl.classList.add("is-highlighted");
+      setTimeout(() => targetEl.classList.remove("is-highlighted"), 2200);
+    }
+  };
+  node.addEventListener("click", jumpToMilestone);
+  node.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") jumpToMilestone();
+    if (event.key === " ") event.preventDefault();
+  });
+  node.addEventListener("keyup", (event) => {
+    if (event.key === " ") jumpToMilestone();
+  });
+});
+
+// Press '/' to focus project search quickly
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+  const tag = document.activeElement?.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || projectDialog.open) return;
+  event.preventDefault();
+  setTimeout(() => {
+    searchInput.focus();
+    searchInput.select();
+  }, 0);
 });
 
 // Typing animation for hero headline on page load
@@ -295,12 +388,7 @@ function startTypingAnimation() {
     }
 
     charIdx += 1;
-    const slice = seg.text.slice(0, charIdx);
-    if (currentEl.nodeType === Node.TEXT_NODE) {
-      currentEl.textContent = slice;
-    } else {
-      currentEl.textContent = slice;
-    }
+    currentEl.textContent = seg.text.slice(0, charIdx);
 
     if (charIdx >= seg.text.length) {
       segIdx += 1;
@@ -326,6 +414,18 @@ motionToggle.addEventListener("click", () => {
     }
   });
   motionToggle.textContent = motionPaused ? "Play Motion" : "Pause Motion";
+});
+
+replayTypingBtn?.addEventListener("click", () => {
+  if (motionPaused) {
+    motionPaused = false;
+    document.body.classList.remove("is-paused");
+    document.querySelectorAll("svg").forEach((svg) => {
+      if (typeof svg.unpauseAnimations === "function") svg.unpauseAnimations();
+    });
+    motionToggle.textContent = "Pause Motion";
+  }
+  startTypingAnimation();
 });
 
 // Copy email utility

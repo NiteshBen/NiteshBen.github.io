@@ -4,7 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nitesh Beniwal | AI &amp; Data Solutions Engineer × Graphic Designer</title>
-  <meta name="description" content="Portfolio of Nitesh Beniwal — MCA graduate, AI & Data Solutions Developer, and Graphic Designer in Jaipur showcasing 20 open-source GitHub projects." />
+  <meta name="description" content="Portfolio of Nitesh Beniwal — Associate Software Developer (MCA) and Graphic Designer in Jaipur showcasing 20 open-source Python, Multi-Agent AI, Data/BI, and CLI projects." />
+  <link rel="canonical" href="https://niteshben.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://niteshben.github.io/" />
+  <meta property="og:title" content="Nitesh Beniwal | AI &amp; Data Solutions Engineer × Graphic Designer" />
+  <meta property="og:description" content="Interactive Riso Studio × Tactile Patchbay portfolio showcasing 20 public GitHub projects across Multi-Agent AI, Data/BI, Offline Vision, and CLI Tools." />
+  <meta property="og:image" content="https://niteshben.github.io/assets/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nitesh Beniwal | AI &amp; Data Solutions Engineer × Graphic Designer" />
+  <meta name="twitter:description" content="20 public Python, Multi-Agent AI, Data/BI, and Graphic Design projects by Nitesh Beniwal." />
+  <meta name="twitter:image" content="https://niteshben.github.io/assets/og-preview.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -58,7 +69,9 @@
           <p class="hero-bio">
             Associate Software Developer (MCA, CGPA 8.28) from Jaipur combining Python, Multi-Agent AI, Data &amp; BI analytics, and two years of professional graphic design. Open to remote software, AI-ops, support-engineering, and data roles worldwide.
           </p>
-          <div class="sys-readout mono">[SYS: OK] // [20 OPEN-SOURCE REPOS] // [REMOTE-READY]</div>
+          <div>
+            <button id="replay-typing-btn" class="sys-readout mono" type="button" style="cursor:pointer;">[SYS: OK] // [20 PUBLIC REPOS] // &#8635; Replay Intro</button>
+          </div>
           <div class="hero-ctas">
             <a class="btn btn--tangerine" href="#projects">Explore All 20 Projects &nearr;</a>
             <a id="download-resume-btn" class="btn btn--marigold" href="./assets/Nitesh_Beniwal_Resume.pdf" download="Nitesh_Beniwal_Resume.pdf">Download Resume (PDF) &darr;</a>
@@ -67,7 +80,7 @@
         </div>
 
         <div class="patchbay-wrap">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" width="100%" height="100%" role="img" aria-labelledby="hero-title hero-desc">
+          <svg id="svg-hero-patchbay" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" width="100%" height="100%" role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">AI System Patchbay — Concept 6 Interactive SVG</title>
   <desc id="hero-desc">Tactile hardware patchbay with animated oscilloscope waveforms, rotary knobs, and live patch cables connecting OmniRoute-AI, MemWeaver-AI, Nexus-GraphRAG, and AgentShield-AI.</desc>
   <defs>
@@ -75,7 +88,7 @@
       <circle cx="2" cy="2" r="1" fill="#D6CCBA"/>
     </pattern>
     <style>
-      .scope-wave-a {
+      #svg-hero-patchbay .scope-wave-a {
         fill: none;
         stroke: #38BDF8;
         stroke-width: 2.2;
@@ -84,24 +97,25 @@
         stroke-dashoffset: 0;
         @media (prefers-reduced-motion: no-preference) {
           stroke-dashoffset: 280;
-          animation: scopeDraw 2.8s ease-in-out infinite alternate;
+          animation: patchScopeDraw 2.8s ease-in-out infinite alternate;
         }
       }
-      .scope-wave-b {
+      #svg-hero-patchbay .scope-wave-b {
         fill: none;
         stroke: #84CC16;
         stroke-width: 1.8;
         stroke-dasharray: 6 4;
         @media (prefers-reduced-motion: no-preference) {
-          animation: dashFlow 1.8s linear infinite;
+          animation: patchDashFlow 1.8s linear infinite;
         }
       }
-      .cable-flow {
+      #svg-hero-patchbay .cable-flow {
         fill: none;
         stroke-width: 3.5;
         stroke-linecap: round;
+        transition: opacity 0.2s ease, stroke-width 0.2s ease;
       }
-      .cable-pulse {
+      #svg-hero-patchbay .cable-pulse {
         fill: none;
         stroke: #FFFFFF;
         stroke-width: 1.8;
@@ -109,10 +123,12 @@
         stroke-linecap: round;
         opacity: 0.9;
         @media (prefers-reduced-motion: no-preference) {
-          animation: dashFlow 1.2s linear infinite;
+          animation: patchDashFlow 1.2s linear infinite;
         }
       }
-      .knob {
+      #svg-hero-patchbay .cable-dim { opacity: 0.28; }
+      #svg-hero-patchbay .cable-active { stroke-width: 5; }
+      #svg-hero-patchbay .knob {
         transform-box: fill-box;
         transform-origin: center;
         cursor: pointer;
@@ -120,31 +136,35 @@
           transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
       }
-      .knob:hover {
+      #svg-hero-patchbay .knob:hover {
         transform: rotate(48deg) scale(1.08);
       }
-      .mod-card {
+      #svg-hero-patchbay .mod-card {
         cursor: pointer;
         @media (prefers-reduced-motion: no-preference) {
           transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
       }
-      .mod-card:hover {
+      #svg-hero-patchbay .mod-card:hover {
         transform: translateY(-4px);
       }
-      .led-blink {
+      #svg-hero-patchbay .mod-card:focus-visible {
+        outline: 3px solid #18181B;
+        outline-offset: 3px;
+      }
+      #svg-hero-patchbay .led-blink {
         @media (prefers-reduced-motion: no-preference) {
-          animation: ledPulse 1.6s ease-in-out infinite;
+          animation: patchLedPulse 1.6s ease-in-out infinite;
         }
       }
-      @keyframes scopeDraw {
+      @keyframes patchScopeDraw {
         0% { stroke-dashoffset: 220; }
         100% { stroke-dashoffset: 0; }
       }
-      @keyframes dashFlow {
+      @keyframes patchDashFlow {
         to { stroke-dashoffset: -36; }
       }
-      @keyframes ledPulse {
+      @keyframes patchLedPulse {
         0%, 100% { opacity: 0.4; }
         50% { opacity: 1; }
       }
@@ -260,7 +280,7 @@
     <rect x="263" y="312" width="14" height="8" rx="2" fill="#FAF5EB" stroke="#18181B" stroke-width="1.8"/>
     <circle cx="206" cy="284" r="7" fill="#18181B" stroke="#FAF5EB" stroke-width="2"/>
     <circle cx="308" cy="284" r="7" fill="#18181B" stroke="#FAF5EB" stroke-width="2"/>
-    <text x="257" y="370" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" fill="#FFE4DE">MEMORY GRAPH</text>
+    <text x="257" y="370" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" fill="#18181B">MEMORY GRAPH</text>
   </g>
 
   <!-- Module 3: Nexus-GraphRAG -->
@@ -279,33 +299,33 @@
   <!-- Module 4: AgentShield-AI -->
   <g class="mod-card" role="button" tabindex="0" data-patch-repo="agentshield-ai" aria-label="Inspect AgentShield-AI module">
     <rect x="506" y="210" width="142" height="178" rx="10" fill="#18181B"/>
-    <rect x="502" y="206" width="142" height="178" rx="10" fill="#10B981" stroke="#18181B" stroke-width="2.5"/>
+    <rect x="502" y="206" width="142" height="178" rx="10" fill="#047857" stroke="#18181B" stroke-width="2.5"/>
     <rect x="512" y="218" width="122" height="28" rx="6" fill="#FAF5EB" stroke="#18181B" stroke-width="2"/>
     <text x="573" y="236" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="800" fill="#18181B">AgentShield-AI</text>
     <circle cx="526" cy="312" r="7" fill="#18181B" stroke="#FAF5EB" stroke-width="2"/>
     <path d="M573 272 L592 280 L592 298 C592 312 573 322 573 322 C573 322 554 312 554 298 L554 280 Z" fill="#D1FAE5" stroke="#18181B" stroke-width="2.2"/>
-    <path d="M566 297 L571 302 L581 290" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
-    <text x="573" y="370" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" fill="#064E3B">OWASP GUARD</text>
+    <path d="M566 297 L571 302 L581 290" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="573" y="370" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">OWASP GUARD</text>
   </g>
 
   <!-- Curved Patch Cables (Foreground!) -->
-  <path class="cable-flow" stroke="#18181B" d="M 144 296 C 170 336, 182 326, 206 284"/>
-  <path class="cable-flow" stroke="#FF5A36" d="M 144 296 C 170 334, 182 324, 206 284"/>
-  <path class="cable-pulse" d="M 144 296 C 170 334, 182 324, 206 284"/>
+  <path class="cable-flow" data-cable-pair="omniroute-ai,memweaver-ai" stroke="#18181B" d="M 144 296 C 170 336, 182 326, 206 284"/>
+  <path class="cable-flow" data-cable-pair="omniroute-ai,memweaver-ai" stroke="#FF5A36" d="M 144 296 C 170 334, 182 324, 206 284"/>
+  <path class="cable-pulse" data-cable-pair="omniroute-ai,memweaver-ai" d="M 144 296 C 170 334, 182 324, 206 284"/>
 
-  <path class="cable-flow" stroke="#18181B" d="M 308 284 C 332 346, 344 338, 368 288"/>
-  <path class="cable-flow" stroke="#38BDF8" d="M 308 284 C 332 344, 344 336, 368 288"/>
-  <path class="cable-pulse" d="M 308 284 C 332 344, 344 336, 368 288"/>
+  <path class="cable-flow" data-cable-pair="memweaver-ai,nexus-graphrag" stroke="#18181B" d="M 308 284 C 332 346, 344 338, 368 288"/>
+  <path class="cable-flow" data-cable-pair="memweaver-ai,nexus-graphrag" stroke="#38BDF8" d="M 308 284 C 332 344, 344 336, 368 288"/>
+  <path class="cable-pulse" data-cable-pair="memweaver-ai,nexus-graphrag" d="M 308 284 C 332 344, 344 336, 368 288"/>
 
-  <path class="cable-flow" stroke="#18181B" d="M 368 330 C 402 272, 428 348, 462 288"/>
-  <path class="cable-flow" stroke="#1D4ED8" d="M 368 330 C 402 270, 428 346, 462 288"/>
-  <path class="cable-pulse" d="M 368 330 C 402 270, 428 346, 462 288"/>
+  <path class="cable-flow" data-cable-pair="nexus-graphrag" stroke="#18181B" d="M 368 330 C 402 272, 428 348, 462 288"/>
+  <path class="cable-flow" data-cable-pair="nexus-graphrag" stroke="#1D4ED8" d="M 368 330 C 402 270, 428 346, 462 288"/>
+  <path class="cable-pulse" data-cable-pair="nexus-graphrag" d="M 368 330 C 402 270, 428 346, 462 288"/>
 
-  <path class="cable-flow" stroke="#18181B" d="M 462 330 C 488 358, 502 344, 526 312"/>
-  <path class="cable-flow" stroke="#84CC16" d="M 462 330 C 488 356, 502 342, 526 312"/>
-  <path class="cable-pulse" d="M 462 330 C 488 356, 502 342, 526 312"/>
+  <path class="cable-flow" data-cable-pair="nexus-graphrag,agentshield-ai" stroke="#18181B" d="M 462 330 C 488 358, 502 344, 526 312"/>
+  <path class="cable-flow" data-cable-pair="nexus-graphrag,agentshield-ai" stroke="#84CC16" d="M 462 330 C 488 356, 502 342, 526 312"/>
+  <path class="cable-pulse" data-cable-pair="nexus-graphrag,agentshield-ai" d="M 462 330 C 488 356, 502 342, 526 312"/>
 </svg>
-          <p class="patchbay-hint">Tip: Hover rotary knobs to spin them, or click any patchbay module to inspect its repository details.</p>
+          <p id="patchbay-status" class="patchbay-hint" aria-live="polite">Tip: Hover rotary knobs to spin them, or click any patchbay module to inspect its repository details.</p>
         </div>
       </section>
 
@@ -328,7 +348,7 @@
 
         <div class="scene-grid">
           <article class="scene-card">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="100%" height="100%" role="img" aria-labelledby="agents-title agents-desc">
+            <svg id="svg-card-agents" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="100%" height="100%" role="img" aria-labelledby="agents-title agents-desc">
   <title id="agents-title">AI Agent Resilience &amp; Telemetry SVG</title>
   <desc id="agents-desc">Riso Studio animated illustration for AgentChaos-AI, DriftPulse-AI, AgentLens-AI, and CacheMind-AI.</desc>
   <defs>
@@ -336,45 +356,51 @@
       <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#E8DFCF" stroke-width="1"/>
     </pattern>
     <style>
-      .wave-primary {
+      #svg-card-agents .wave-primary {
         fill: none;
         stroke: #FF5A36;
         stroke-width: 3;
         stroke-linecap: round;
         stroke-dasharray: 280;
-        stroke-dashoffset: 280;
-        animation: drawWave 2.6s ease-in-out infinite alternate;
+        stroke-dashoffset: 0;
+        @media (prefers-reduced-motion: no-preference) {
+          stroke-dashoffset: 280;
+          animation: agentsDrawWave 2.6s ease-in-out infinite alternate;
+        }
       }
-      .wave-secondary {
+      #svg-card-agents .wave-secondary {
         fill: none;
         stroke: #1D4ED8;
         stroke-width: 2.2;
         stroke-linecap: round;
         stroke-dasharray: 6 5;
-        animation: flowShift 1.6s linear infinite;
+        @media (prefers-reduced-motion: no-preference) {
+          animation: agentsFlowShift 1.6s linear infinite;
+        }
       }
-      .orbit-badge {
-        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      #svg-card-agents .orbit-badge {
+        @media (prefers-reduced-motion: no-preference) {
+          transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
       }
-      svg:hover .orbit-badge-a { transform: translate(-4px, -4px); }
-      svg:hover .orbit-badge-b { transform: translate(4px, -4px); }
-      .radar-sweep {
+      #svg-card-agents:hover .orbit-badge-a { transform: translate(-4px, -4px); }
+      #svg-card-agents:hover .orbit-badge-b { transform: translate(4px, -4px); }
+      #svg-card-agents .radar-sweep {
         transform-box: fill-box;
         transform-origin: center;
-        animation: spinSweep 4s linear infinite;
+        @media (prefers-reduced-motion: no-preference) {
+          animation: agentsSpinSweep 4s linear infinite;
+        }
       }
-      @keyframes drawWave {
+      @keyframes agentsDrawWave {
         0% { stroke-dashoffset: 220; }
         100% { stroke-dashoffset: 0; }
       }
-      @keyframes flowShift {
+      @keyframes agentsFlowShift {
         to { stroke-dashoffset: -22; }
       }
-      @keyframes spinSweep {
+      @keyframes agentsSpinSweep {
         to { transform: rotate(360deg); }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .wave-primary, .wave-secondary, .radar-sweep { animation: none; stroke-dashoffset: 0; }
       }
     </style>
   </defs>
@@ -383,16 +409,14 @@
   <rect x="3" y="3" width="404" height="244" rx="14" fill="#FAF5EB" stroke="#18181B" stroke-width="2.5"/>
   <rect x="5" y="5" width="400" height="240" rx="12" fill="url(#grid-sm)"/>
 
-  <!-- Header -->
   <rect x="18" y="16" width="184" height="26" rx="13" fill="#FF5A36" stroke="#18181B" stroke-width="2"/>
-  <text x="110" y="33" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">AGENT RESILIENCE &amp; OPS</text>
+  <text x="110" y="33" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="11.5" font-weight="800" fill="#18181B">AGENT RESILIENCE &amp; OPS</text>
 
   <g class="orbit-badge orbit-badge-a">
     <rect x="268" y="16" width="124" height="26" rx="6" fill="#FBBF24" stroke="#18181B" stroke-width="2"/>
     <text x="330" y="33" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#18181B">p50 &lt; 1.2ms</text>
   </g>
 
-  <!-- Oscilloscope / Drift Monitor Screen -->
   <rect x="22" y="58" width="252" height="128" rx="10" fill="#18181B"/>
   <rect x="18" y="54" width="252" height="128" rx="10" fill="#1E1B4B" stroke="#18181B" stroke-width="2.5"/>
   <line x1="18" y1="118" x2="270" y2="118" stroke="#312E81" stroke-width="1.5" stroke-dasharray="4 4"/>
@@ -401,7 +425,6 @@
   <text x="30" y="74" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#FBBF24">DRIFTPULSE-AI // SIGNAL</text>
   <text x="30" y="169" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#A5B4FC">Chaos Grade: A+ (0.942)</text>
 
-  <!-- Radar / AgentLens Gauge -->
   <g class="orbit-badge orbit-badge-b">
     <rect x="288" y="54" width="104" height="128" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5"/>
     <circle cx="340" cy="108" r="34" fill="#DBEAFE" stroke="#18181B" stroke-width="2"/>
@@ -414,7 +437,6 @@
     <text x="340" y="166" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#18181B">AgentLens-AI</text>
   </g>
 
-  <!-- Bottom Repo Tags -->
   <rect x="18" y="198" width="114" height="30" rx="8" fill="#FFE4DE" stroke="#18181B" stroke-width="2"/>
   <text x="75" y="217" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" fill="#18181B">AgentChaos-AI</text>
 
@@ -427,7 +449,7 @@
             <p class="scene-caption">Agent Resilience, Observability &amp; Caching</p>
           </article>
           <article class="scene-card">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="100%" height="100%" role="img" aria-labelledby="data-title data-desc">
+            <svg id="svg-card-data" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="100%" height="100%" role="img" aria-labelledby="data-title data-desc">
   <title id="data-title">Data Storytelling &amp; Differential Privacy SVG</title>
   <desc id="data-desc">Riso Studio animated illustration for Agentic Data Storyteller, SynthoTab, Remote Job Market Analyzer, and Resume-JD Matcher.</desc>
   <defs>
@@ -435,42 +457,46 @@
       <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#E8DFCF" stroke-width="1"/>
     </pattern>
     <style>
-      .bar {
+      #svg-card-data .bar {
         transform-box: fill-box;
         transform-origin: bottom;
-        animation: barBounce 2.8s ease-in-out infinite;
+        @media (prefers-reduced-motion: no-preference) {
+          animation: dataBarBounce 2.8s ease-in-out infinite;
+        }
       }
-      .bar-1 { animation-delay: 0s; }
-      .bar-2 { animation-delay: 0.2s; }
-      .bar-3 { animation-delay: 0.4s; }
-      .bar-4 { animation-delay: 0.6s; }
-      .bar-5 { animation-delay: 0.8s; }
-      .trend-line {
+      #svg-card-data .bar-1 { animation-delay: 0s; }
+      #svg-card-data .bar-2 { animation-delay: 0.2s; }
+      #svg-card-data .bar-3 { animation-delay: 0.4s; }
+      #svg-card-data .bar-4 { animation-delay: 0.6s; }
+      #svg-card-data .bar-5 { animation-delay: 0.8s; }
+      #svg-card-data .trend-line {
         fill: none;
         stroke: #18181B;
         stroke-width: 2.5;
         stroke-dasharray: 220;
-        stroke-dashoffset: 220;
-        animation: drawTrend 2.8s ease-in-out infinite alternate;
+        stroke-dashoffset: 0;
+        @media (prefers-reduced-motion: no-preference) {
+          stroke-dashoffset: 220;
+          animation: dataDrawTrend 2.8s ease-in-out infinite alternate;
+        }
       }
-      .shield-pulse {
+      #svg-card-data .shield-pulse {
         transform-box: fill-box;
         transform-origin: center;
-        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        @media (prefers-reduced-motion: no-preference) {
+          transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
       }
-      svg:hover .shield-pulse {
+      #svg-card-data:hover .shield-pulse {
         transform: scale(1.08) rotate(-4deg);
       }
-      @keyframes barBounce {
+      @keyframes dataBarBounce {
         0%, 100% { transform: scaleY(0.88); }
         50% { transform: scaleY(1.04); }
       }
-      @keyframes drawTrend {
+      @keyframes dataDrawTrend {
         0% { stroke-dashoffset: 200; }
         100% { stroke-dashoffset: 0; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .bar, .trend-line { animation: none; stroke-dashoffset: 0; }
       }
     </style>
   </defs>
@@ -479,34 +505,30 @@
   <rect x="3" y="3" width="404" height="244" rx="14" fill="#FAF5EB" stroke="#18181B" stroke-width="2.5"/>
   <rect x="5" y="5" width="400" height="240" rx="12" fill="url(#grid-bi)"/>
 
-  <!-- Header -->
   <rect x="18" y="16" width="176" height="26" rx="13" fill="#1D4ED8" stroke="#18181B" stroke-width="2"/>
   <text x="106" y="33" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">DATA STORYTELLING &amp; BI</text>
 
   <rect x="272" y="16" width="120" height="26" rx="6" fill="#D1FAE5" stroke="#18181B" stroke-width="2"/>
   <text x="332" y="33" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#065F46">|r| &gt;= 0.45</text>
 
-  <!-- Chart Card -->
   <rect x="22" y="58" width="232" height="128" rx="10" fill="#18181B"/>
   <rect x="18" y="54" width="232" height="128" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5"/>
   <line x1="34" y1="162" x2="234" y2="162" stroke="#18181B" stroke-width="2"/>
   <rect class="bar bar-1" x="44" y="118" width="24" height="44" rx="4" fill="#1D4ED8" stroke="#18181B" stroke-width="2"/>
   <rect class="bar bar-2" x="80" y="96" width="24" height="66" rx="4" fill="#FF5A36" stroke="#18181B" stroke-width="2"/>
   <rect class="bar bar-3" x="116" y="108" width="24" height="54" rx="4" fill="#FBBF24" stroke="#18181B" stroke-width="2"/>
-  <rect class="bar bar-4" x="152" y="78" width="24" height="84" rx="4" fill="#059669" stroke="#18181B" stroke-width="2"/>
+  <rect class="bar bar-4" x="152" y="78" width="24" height="84" rx="4" fill="#047857" stroke="#18181B" stroke-width="2"/>
   <rect class="bar bar-5" x="188" y="88" width="24" height="74" rx="4" fill="#1D4ED8" stroke="#18181B" stroke-width="2"/>
   <path class="trend-line" d="M 56 108 L 92 86 L 128 96 L 164 68 L 200 76"/>
   <circle cx="164" cy="68" r="4.5" fill="#FF5A36" stroke="#18181B" stroke-width="1.8"/>
 
-  <!-- SynthoTab Privacy Badge -->
   <g class="shield-pulse">
     <rect x="268" y="54" width="124" height="128" rx="10" fill="#FEF3C7" stroke="#18181B" stroke-width="2.5"/>
-    <path d="M330 74 L356 84 L356 110 C356 128 330 142 330 142 C330 142 304 128 304 110 L304 84 Z" fill="#059669" stroke="#18181B" stroke-width="2.5"/>
+    <path d="M330 74 L356 84 L356 110 C356 128 330 142 330 142 C330 142 304 128 304 110 L304 84 Z" fill="#047857" stroke="#18181B" stroke-width="2.5"/>
     <text x="330" y="111" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">(ε, δ)</text>
     <text x="330" y="164" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" fill="#18181B">SynthoTab DP</text>
   </g>
 
-  <!-- Bottom Tags -->
   <rect x="18" y="198" width="160" height="30" rx="8" fill="#DBEAFE" stroke="#18181B" stroke-width="2"/>
   <text x="98" y="217" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10.5" font-weight="700" fill="#18181B">Agentic Data Storyteller</text>
 
@@ -519,7 +541,7 @@
             <p class="scene-caption">Multi-Agent BI Storytelling &amp; Differential Privacy</p>
           </article>
           <article class="scene-card">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="100%" height="100%" role="img" aria-labelledby="vision-title vision-desc">
+            <svg id="svg-card-vision" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="100%" height="100%" role="img" aria-labelledby="vision-title vision-desc">
   <title id="vision-title">Offline Vision &amp; CrewAI Pipeline SVG</title>
   <desc id="vision-desc">Riso Studio animated illustration for Offline Face Finder and CrewAI Research &amp; Content Team.</desc>
   <defs>
@@ -527,28 +549,31 @@
       <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#E8DFCF" stroke-width="1"/>
     </pattern>
     <style>
-      .scan-beam {
-        animation: scanSweep 2.4s ease-in-out infinite alternate;
+      #svg-card-vision .scan-beam {
+        @media (prefers-reduced-motion: no-preference) {
+          animation: visionScanSweep 2.4s ease-in-out infinite alternate;
+        }
       }
-      .crew-flow {
+      #svg-card-vision .crew-flow {
         stroke-dasharray: 5 5;
-        animation: crewDash 1.2s linear infinite;
+        @media (prefers-reduced-motion: no-preference) {
+          animation: visionCrewDash 1.2s linear infinite;
+        }
       }
-      .doc-pop {
-        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      #svg-card-vision .doc-pop {
+        @media (prefers-reduced-motion: no-preference) {
+          transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
       }
-      svg:hover .doc-pop {
+      #svg-card-vision:hover .doc-pop {
         transform: translateY(-4px) rotate(2deg);
       }
-      @keyframes scanSweep {
+      @keyframes visionScanSweep {
         0% { transform: translateY(0px); }
         100% { transform: translateY(72px); }
       }
-      @keyframes crewDash {
+      @keyframes visionCrewDash {
         to { stroke-dashoffset: -20; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .scan-beam, .crew-flow { animation: none; }
       }
     </style>
   </defs>
@@ -557,47 +582,40 @@
   <rect x="3" y="3" width="404" height="244" rx="14" fill="#FAF5EB" stroke="#18181B" stroke-width="2.5"/>
   <rect x="5" y="5" width="400" height="240" rx="12" fill="url(#grid-vc)"/>
 
-  <!-- Header -->
-  <rect x="18" y="16" width="192" height="26" rx="13" fill="#059669" stroke="#18181B" stroke-width="2"/>
+  <rect x="18" y="16" width="192" height="26" rx="13" fill="#047857" stroke="#18181B" stroke-width="2"/>
   <text x="114" y="33" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">OFFLINE VISION &amp; CREWAI</text>
 
   <rect x="276" y="16" width="116" height="26" rx="6" fill="#FFE4DE" stroke="#18181B" stroke-width="2"/>
   <text x="334" y="33" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" fill="#9A3412">100% LOCAL</text>
 
-  <!-- Left: Offline Face Finder Reticle -->
   <rect x="22" y="58" width="166" height="128" rx="10" fill="#18181B"/>
   <rect x="18" y="54" width="166" height="128" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5"/>
-  <!-- Corner brackets -->
   <path d="M 48 82 L 48 70 L 60 70 M 142 70 L 154 70 L 154 82 M 48 144 L 48 156 L 60 156 M 142 156 L 154 156 L 154 144" fill="none" stroke="#FF5A36" stroke-width="3" stroke-linecap="round"/>
-  <!-- Face geometry -->
   <circle cx="101" cy="113" r="28" fill="#FEF3C7" stroke="#18181B" stroke-width="2"/>
   <circle cx="91" cy="108" r="3.2" fill="#18181B"/>
   <circle cx="111" cy="108" r="3.2" fill="#18181B"/>
   <path d="M 92 124 Q 101 131 110 124" fill="none" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
-  <!-- Scanning Laser -->
   <g class="scan-beam">
     <line x1="54" y1="78" x2="148" y2="78" stroke="#1D4ED8" stroke-width="2.8" stroke-linecap="round"/>
     <rect x="54" y="74" width="94" height="8" fill="#1D4ED8" opacity="0.18"/>
   </g>
   <text x="101" y="172" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#18181B">OpenCV DNN + SQLite</text>
 
-  <!-- Right: CrewAI Dual Agent Flow -->
   <rect x="200" y="54" width="192" height="128" rx="10" fill="#DBEAFE" stroke="#18181B" stroke-width="2.5"/>
   <rect x="216" y="72" width="70" height="38" rx="8" fill="#1D4ED8" stroke="#18181B" stroke-width="2"/>
   <text x="251" y="95" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF">Researcher</text>
 
   <path class="crew-flow" d="M 288 91 L 310 91" fill="none" stroke="#18181B" stroke-width="2.2"/>
   <rect x="312" y="72" width="64" height="38" rx="8" fill="#FF5A36" stroke="#18181B" stroke-width="2"/>
-  <text x="344" y="95" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF">Writer</text>
+  <text x="344" y="95" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10.5" font-weight="800" fill="#18181B">Writer</text>
 
   <g class="doc-pop">
     <rect x="234" y="124" width="124" height="44" rx="8" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
     <line x1="246" y1="138" x2="344" y2="138" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
-    <line x1="246" y1="148" x2="324" y2="148" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="246" y1="148" x2="324" y2="148" stroke="#047857" stroke-width="2.5" stroke-linecap="round"/>
     <line x1="246" y1="158" x2="306" y2="158" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
   </g>
 
-  <!-- Bottom Tags -->
   <rect x="18" y="198" width="166" height="30" rx="8" fill="#FFE4DE" stroke="#18181B" stroke-width="2"/>
   <text x="101" y="217" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" fill="#18181B">Offline Face Finder</text>
 
@@ -607,7 +625,7 @@
             <p class="scene-caption">Offline OpenCV Biometrics &amp; CrewAI Workflows</p>
           </article>
           <article class="scene-card">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="100%" height="100%" role="img" aria-labelledby="cli-title cli-desc">
+            <svg id="svg-card-cli" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="100%" height="100%" role="img" aria-labelledby="cli-title cli-desc">
   <title id="cli-title">CLI Utilities &amp; Grahmitr Vedic Web App SVG</title>
   <desc id="cli-desc">Riso Studio animated illustration for dbpeek, xl-audit, csv-doctor, askcsv, and Astrology_app (Grahmitr).</desc>
   <defs>
@@ -615,25 +633,26 @@
       <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#E8DFCF" stroke-width="1"/>
     </pattern>
     <style>
-      .wheel-rotate {
+      #svg-card-cli .wheel-rotate {
         transform-box: fill-box;
         transform-origin: center;
-        animation: slowOrbit 16s linear infinite;
+        @media (prefers-reduced-motion: no-preference) {
+          animation: cliSlowOrbit 16s linear infinite;
+        }
       }
-      .cursor-blink {
-        animation: blink 1.1s steps(2, start) infinite;
+      #svg-card-cli .cursor-blink {
+        @media (prefers-reduced-motion: no-preference) {
+          animation: cliBlink 1.1s steps(2, start) infinite;
+        }
       }
-      svg:hover .wheel-rotate {
+      #svg-card-cli:hover .wheel-rotate {
         animation-duration: 5s;
       }
-      @keyframes slowOrbit {
+      @keyframes cliSlowOrbit {
         to { transform: rotate(360deg); }
       }
-      @keyframes blink {
+      @keyframes cliBlink {
         to { opacity: 0; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .wheel-rotate, .cursor-blink { animation: none; }
       }
     </style>
   </defs>
@@ -642,43 +661,37 @@
   <rect x="3" y="3" width="404" height="244" rx="14" fill="#FAF5EB" stroke="#18181B" stroke-width="2.5"/>
   <rect x="5" y="5" width="400" height="240" rx="12" fill="url(#grid-ca)"/>
 
-  <!-- Header -->
   <rect x="18" y="16" width="194" height="26" rx="13" fill="#FBBF24" stroke="#18181B" stroke-width="2"/>
   <text x="115" y="33" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="11.5" font-weight="800" fill="#18181B">CLI TOOLS &amp; GRAHMITR WEB</text>
 
   <rect x="276" y="16" width="116" height="26" rx="6" fill="#DBEAFE" stroke="#18181B" stroke-width="2"/>
   <text x="334" y="33" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" fill="#1E3A8A">ZERO-DEPS</text>
 
-  <!-- Left: CLI Linter Window -->
   <rect x="22" y="58" width="196" height="128" rx="10" fill="#18181B"/>
   <rect x="18" y="54" width="196" height="128" rx="10" fill="#1E1B4B" stroke="#18181B" stroke-width="2.5"/>
   <circle cx="34" cy="70" r="4" fill="#FF5A36"/>
   <circle cx="46" cy="70" r="4" fill="#FBBF24"/>
-  <circle cx="58" cy="70" r="4" fill="#059669"/>
+  <circle cx="58" cy="70" r="4" fill="#10B981"/>
   <text x="28" y="96" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#FBBF24">$ xl-audit report.xlsx</text>
   <text x="28" y="114" font-family="'JetBrains Mono', monospace" font-size="10" fill="#34D399">✓ 0 #REF! errors</text>
   <text x="28" y="132" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#93C5FD">$ dbpeek app.db</text>
   <text x="28" y="150" font-family="'JetBrains Mono', monospace" font-size="10" fill="#34D399">✓ read-only schema OK</text>
   <rect x="28" y="160" width="8" height="12" fill="#FF5A36" class="cursor-blink"/>
 
-  <!-- Right: Grahmitr Vedic Chart & Orbit -->
   <rect x="226" y="54" width="166" height="128" rx="10" fill="#FFE4DE" stroke="#18181B" stroke-width="2.5"/>
-  <!-- Outer rotating planetary ring -->
   <g class="wheel-rotate">
     <circle cx="309" cy="111" r="42" fill="none" stroke="#18181B" stroke-width="1.8" stroke-dasharray="5 4"/>
     <circle cx="309" cy="69" r="5" fill="#FBBF24" stroke="#18181B" stroke-width="1.8"/>
     <circle cx="351" cy="111" r="5" fill="#1D4ED8" stroke="#18181B" stroke-width="1.8"/>
     <circle cx="309" cy="153" r="5" fill="#FF5A36" stroke="#18181B" stroke-width="1.8"/>
-    <circle cx="267" cy="111" r="5" fill="#059669" stroke="#18181B" stroke-width="1.8"/>
+    <circle cx="267" cy="111" r="5" fill="#047857" stroke="#18181B" stroke-width="1.8"/>
   </g>
-  <!-- Kundli Square -->
   <rect x="281" y="83" width="56" height="56" rx="4" fill="#FAF5EB" stroke="#18181B" stroke-width="2.2"/>
   <line x1="281" y1="83" x2="337" y2="139" stroke="#18181B" stroke-width="1.6"/>
   <line x1="337" y1="83" x2="281" y2="139" stroke="#18181B" stroke-width="1.6"/>
   <polygon points="309,83 337,111 309,139 281,111" fill="none" stroke="#FF5A36" stroke-width="1.8"/>
   <text x="309" y="172" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10.5" font-weight="800" fill="#18181B">Grahmitr • ग्रह मित्र</text>
 
-  <!-- Bottom Tags -->
   <rect x="18" y="198" width="82" height="30" rx="8" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
   <text x="59" y="217" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" fill="#18181B">dbpeek</text>
 
@@ -736,7 +749,7 @@
 
           <div class="search-box">
             <label for="project-search">Filter:</label>
-            <input id="project-search" type="search" placeholder="Search Python, RAG, SQLite..." />
+            <input id="project-search" type="search" placeholder="Search Python, RAG, SQLite... (/)" />
           </div>
         </div>
 
@@ -755,40 +768,45 @@
         </div>
 
         <div class="timeline-svg-box">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="100%" height="100%" role="img" aria-labelledby="timeline-title timeline-desc">
+          <svg id="svg-career-timeline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="100%" height="100%" role="img" aria-labelledby="timeline-title timeline-desc">
   <title id="timeline-title">Design-to-AI Career Journey SVG Timeline</title>
-  <desc id="timeline-desc">Animated Riso Studio career spline from Vasansi Jaipur and Sekawati Impex to Raj Studio, MCA, Teleperformance, and 20 Open-Source Repos.</desc>
+  <desc id="timeline-desc">Animated interactive Riso Studio career spline from Vasansi Jaipur and Sekawati Impex to Raj Studio, MCA, Teleperformance, and 20 Open-Source Repos.</desc>
   <defs>
     <pattern id="grid-tl" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E8DFCF" stroke-width="1"/>
     </pattern>
     <style>
-      .spline-base {
+      #svg-career-timeline .spline-base {
         fill: none;
         stroke: #18181B;
         stroke-width: 3.5;
         stroke-linecap: round;
       }
-      .spline-flow {
+      #svg-career-timeline .spline-flow {
         fill: none;
         stroke: #FF5A36;
         stroke-width: 3.5;
         stroke-dasharray: 10 10;
         stroke-linecap: round;
-        animation: splineDash 2s linear infinite;
+        @media (prefers-reduced-motion: no-preference) {
+          animation: tlSplineDash 2s linear infinite;
+        }
       }
-      .milestone {
+      #svg-career-timeline .milestone {
         cursor: pointer;
-        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        @media (prefers-reduced-motion: no-preference) {
+          transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
       }
-      .milestone:hover {
+      #svg-career-timeline .milestone:hover {
         transform: translateY(-6px);
       }
-      @keyframes splineDash {
-        to { stroke-dashoffset: -40; }
+      #svg-career-timeline .milestone:focus-visible {
+        outline: 3px solid #1D4ED8;
+        outline-offset: 4px;
       }
-      @media (prefers-reduced-motion: reduce) {
-        .spline-flow { animation: none; }
+      @keyframes tlSplineDash {
+        to { stroke-dashoffset: -40; }
       }
     </style>
   </defs>
@@ -797,19 +815,16 @@
   <rect x="6" y="6" width="940" height="280" rx="16" fill="#FAF5EB" stroke="#18181B" stroke-width="3"/>
   <rect x="8" y="8" width="936" height="276" rx="14" fill="url(#grid-tl)"/>
 
-  <!-- Title pill -->
   <rect x="28" y="22" width="278" height="28" rx="14" fill="#18181B"/>
   <text x="167" y="40" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="800" letter-spacing="0.8" fill="#FBBF24">DESIGN HERITAGE → AI &amp; DATA SYSTEMS</text>
 
-  <!-- Curved Connecting Spline -->
   <path class="spline-base" d="M 96 175 C 180 95, 220 95, 286 175 C 350 245, 410 245, 476 165 C 540 90, 600 90, 666 170 C 730 240, 790 240, 860 155"/>
   <path class="spline-flow" d="M 96 175 C 180 95, 220 95, 286 175 C 350 245, 410 245, 476 165 C 540 90, 600 90, 666 170 C 730 240, 790 240, 860 155"/>
   <circle r="6.5" fill="#FBBF24" stroke="#18181B" stroke-width="2.2">
     <animateMotion dur="5s" repeatCount="indefinite" path="M 96 175 C 180 95, 220 95, 286 175 C 350 245, 410 245, 476 165 C 540 90, 600 90, 666 170 C 730 240, 790 240, 860 155"/>
   </circle>
 
-  <!-- Milestone 1 -->
-  <g class="milestone">
+  <g class="milestone" role="button" tabindex="0" data-exp-target="exp-vasansi" aria-label="Jump to Vasansi Jaipur experience">
     <rect x="34" y="192" width="132" height="72" rx="10" fill="#18181B"/>
     <rect x="30" y="188" width="132" height="72" rx="10" fill="#FFE4DE" stroke="#18181B" stroke-width="2.5"/>
     <circle cx="96" cy="175" r="9" fill="#FF5A36" stroke="#18181B" stroke-width="2.5"/>
@@ -818,8 +833,7 @@
     <text x="96" y="245" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10.5" fill="#3F3F46">Graphic Design &amp; Social</text>
   </g>
 
-  <!-- Milestone 2 -->
-  <g class="milestone">
+  <g class="milestone" role="button" tabindex="0" data-exp-target="exp-sekawati" aria-label="Jump to Sekawati Impex experience">
     <rect x="218" y="66" width="144" height="76" rx="10" fill="#18181B"/>
     <rect x="214" y="62" width="144" height="76" rx="10" fill="#DBEAFE" stroke="#18181B" stroke-width="2.5"/>
     <circle cx="286" cy="175" r="9" fill="#1D4ED8" stroke="#18181B" stroke-width="2.5"/>
@@ -828,8 +842,7 @@
     <text x="286" y="120" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10" fill="#3F3F46">WWF &amp; North Face Print</text>
   </g>
 
-  <!-- Milestone 3 -->
-  <g class="milestone">
+  <g class="milestone" role="button" tabindex="0" data-exp-target="exp-rajstudio" aria-label="Jump to MCA and Raj Studio experience">
     <rect x="406" y="186" width="144" height="76" rx="10" fill="#18181B"/>
     <rect x="402" y="182" width="144" height="76" rx="10" fill="#FEF3C7" stroke="#18181B" stroke-width="2.5"/>
     <circle cx="476" cy="165" r="9" fill="#FBBF24" stroke="#18181B" stroke-width="2.5"/>
@@ -838,18 +851,16 @@
     <text x="474" y="240" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10" fill="#3F3F46">RTU MCA • Print Design</text>
   </g>
 
-  <!-- Milestone 4 -->
-  <g class="milestone">
+  <g class="milestone" role="button" tabindex="0" data-exp-target="exp-teleperformance" aria-label="Jump to Teleperformance experience">
     <rect x="594" y="66" width="148" height="76" rx="10" fill="#18181B"/>
     <rect x="590" y="62" width="148" height="76" rx="10" fill="#D1FAE5" stroke="#18181B" stroke-width="2.5"/>
-    <circle cx="666" cy="170" r="9" fill="#059669" stroke="#18181B" stroke-width="2.5"/>
+    <circle cx="666" cy="170" r="9" fill="#047857" stroke="#18181B" stroke-width="2.5"/>
     <text x="664" y="84" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" fill="#065F46">2025 – 2026</text>
     <text x="664" y="102" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="12.5" font-weight="800" fill="#18181B">Teleperformance</text>
     <text x="664" y="120" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10" fill="#3F3F46">Ops BI &amp; Excel Automation</text>
   </g>
 
-  <!-- Milestone 5 -->
-  <g class="milestone">
+  <g class="milestone" role="button" tabindex="0" data-exp-target="projects" aria-label="Jump to 20 Public Repos">
     <rect x="784" y="186" width="146" height="76" rx="10" fill="#18181B"/>
     <rect x="780" y="182" width="146" height="76" rx="10" fill="#1D4ED8" stroke="#18181B" stroke-width="2.5"/>
     <circle cx="860" cy="155" r="10" fill="#FF5A36" stroke="#18181B" stroke-width="2.5"/>
@@ -861,7 +872,7 @@
         </div>
 
         <div class="experience-grid">
-          <article class="exp-card">
+          <article id="exp-teleperformance" class="exp-card">
             <span class="exp-date exp-date--emerald mono">Jul 2025 &ndash; Jul 2026</span>
             <h3>Teleperformance</h3>
             <p class="exp-role">Operations Customer Expert I</p>
@@ -871,7 +882,7 @@
             </ul>
           </article>
 
-          <article class="exp-card">
+          <article id="exp-rajstudio" class="exp-card">
             <span class="exp-date exp-date--marigold mono">May 2022 &ndash; May 2025</span>
             <h3>Raj Studio</h3>
             <p class="exp-role">Graphic Designer</p>
@@ -880,7 +891,7 @@
             </ul>
           </article>
 
-          <article class="exp-card">
+          <article id="exp-sekawati" class="exp-card">
             <span class="exp-date exp-date--cobalt mono">Aug 2021 &ndash; Apr 2022</span>
             <h3>Sekawati Impex</h3>
             <p class="exp-role">Graphic Designer</p>
@@ -889,7 +900,7 @@
             </ul>
           </article>
 
-          <article class="exp-card">
+          <article id="exp-vasansi" class="exp-card">
             <span class="exp-date exp-date--tangerine mono">Jul 2020 &ndash; Mar 2021</span>
             <h3>Vasansi Jaipur</h3>
             <p class="exp-role">Graphic Designer &amp; Social Media Handler</p>
@@ -1035,6 +1046,7 @@
       <ul id="dialog-stack" class="stack-pills"></ul>
       <ul id="dialog-highlights" class="dialog-highlights"></ul>
       <div class="dialog-actions">
+        <a id="dialog-demo-link" class="btn btn--emerald" href="#" target="_blank" rel="noopener noreferrer" hidden>Live Demo &nearr;</a>
         <a id="dialog-repo-link" class="btn btn--cobalt" href="https://github.com/NiteshBen" target="_blank" rel="noopener noreferrer">Open on GitHub &nearr;</a>
         <button class="btn" type="button" data-close-dialog>Done</button>
       </div>

@@ -340,6 +340,7 @@ export const PUBLIC_PROJECTS = [
     categoryLabel: "Web App",
     accent: "marigold",
     featured: true,
+    liveUrl: "https://niteshben.github.io/Astrology_app/",
     tagline: "Bilingual Client-Side Vedic Astrology Web Platform",
     summary: "Mobile-friendly Vedic astrology web app (Grahmitr / ग्रह मित्र) with Janam Kundli, South Indian D1 chart, Today & Panchang, and 8-factor Kundli Matching running 100% in the browser.",
     stack: ["JavaScript", "HTML/CSS", "Client-Side", "Bilingual EN/HI"],

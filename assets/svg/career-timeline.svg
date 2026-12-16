@@ -1,37 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="100%" height="100%" role="img" aria-labelledby="title desc">
-  <title id="title">Design-to-AI Career Journey SVG Timeline</title>
-  <desc id="desc">Animated Riso Studio career spline from Vasansi Jaipur and Sekawati Impex to Raj Studio, MCA, Teleperformance, and 20 Open-Source Repos.</desc>
+<svg id="svg-career-timeline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="100%" height="100%" role="img" aria-labelledby="timeline-title timeline-desc">
+  <title id="timeline-title">Design-to-AI Career Journey SVG Timeline</title>
+  <desc id="timeline-desc">Animated interactive Riso Studio career spline from Vasansi Jaipur and Sekawati Impex to Raj Studio, MCA, Teleperformance, and 20 Open-Source Repos.</desc>
   <defs>
     <pattern id="grid-tl" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E8DFCF" stroke-width="1"/>
     </pattern>
     <style>
-      .spline-base {
+      #svg-career-timeline .spline-base {
         fill: none;
         stroke: #18181B;
         stroke-width: 3.5;
         stroke-linecap: round;
       }
-      .spline-flow {
+      #svg-career-timeline .spline-flow {
         fill: none;
         stroke: #FF5A36;
         stroke-width: 3.5;
         stroke-dasharray: 10 10;
         stroke-linecap: round;
-        animation: splineDash 2s linear infinite;
+        @media (prefers-reduced-motion: no-preference) {
+          animation: tlSplineDash 2s linear infinite;
+        }
       }
-      .milestone {
+      #svg-career-timeline .milestone {
         cursor: pointer;
-        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        @media (prefers-reduced-motion: no-preference) {
+          transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
       }
-      .milestone:hover {
+      #svg-career-timeline .milestone:hover {
         transform: translateY(-6px);
       }
-      @keyframes splineDash {
-        to { stroke-dashoffset: -40; }
+      #svg-career-timeline .milestone:focus-visible {
+        outline: 3px solid #1D4ED8;
+        outline-offset: 4px;
       }
-      @media (prefers-reduced-motion: reduce) {
-        .spline-flow { animation: none; }
+      @keyframes tlSplineDash {
+        to { stroke-dashoffset: -40; }
       }
     </style>
   </defs>
@@ -40,19 +45,16 @@
   <rect x="6" y="6" width="940" height="280" rx="16" fill="#FAF5EB" stroke="#18181B" stroke-width="3"/>
   <rect x="8" y="8" width="936" height="276" rx="14" fill="url(#grid-tl)"/>
 
-  <!-- Title pill -->
   <rect x="28" y="22" width="278" height="28" rx="14" fill="#18181B"/>
   <text x="167" y="40" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="800" letter-spacing="0.8" fill="#FBBF24">DESIGN HERITAGE → AI &amp; DATA SYSTEMS</text>
 
-  <!-- Curved Connecting Spline -->
   <path class="spline-base" d="M 96 175 C 180 95, 220 95, 286 175 C 350 245, 410 245, 476 165 C 540 90, 600 90, 666 170 C 730 240, 790 240, 860 155"/>
   <path class="spline-flow" d="M 96 175 C 180 95, 220 95, 286 175 C 350 245, 410 245, 476 165 C 540 90, 600 90, 666 170 C 730 240, 790 240, 860 155"/>
   <circle r="6.5" fill="#FBBF24" stroke="#18181B" stroke-width="2.2">
     <animateMotion dur="5s" repeatCount="indefinite" path="M 96 175 C 180 95, 220 95, 286 175 C 350 245, 410 245, 476 165 C 540 90, 600 90, 666 170 C 730 240, 790 240, 860 155"/>
   </circle>
 
-  <!-- Milestone 1 -->
-  <g class="milestone">
+  <g class="milestone" role="button" tabindex="0" data-exp-target="exp-vasansi" aria-label="Jump to Vasansi Jaipur experience">
     <rect x="34" y="192" width="132" height="72" rx="10" fill="#18181B"/>
     <rect x="30" y="188" width="132" height="72" rx="10" fill="#FFE4DE" stroke="#18181B" stroke-width="2.5"/>
     <circle cx="96" cy="175" r="9" fill="#FF5A36" stroke="#18181B" stroke-width="2.5"/>
@@ -61,8 +63,7 @@
     <text x="96" y="245" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10.5" fill="#3F3F46">Graphic Design &amp; Social</text>
   </g>
 
-  <!-- Milestone 2 -->
-  <g class="milestone">
+  <g class="milestone" role="button" tabindex="0" data-exp-target="exp-sekawati" aria-label="Jump to Sekawati Impex experience">
     <rect x="218" y="66" width="144" height="76" rx="10" fill="#18181B"/>
     <rect x="214" y="62" width="144" height="76" rx="10" fill="#DBEAFE" stroke="#18181B" stroke-width="2.5"/>
     <circle cx="286" cy="175" r="9" fill="#1D4ED8" stroke="#18181B" stroke-width="2.5"/>
@@ -71,8 +72,7 @@
     <text x="286" y="120" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10" fill="#3F3F46">WWF &amp; North Face Print</text>
   </g>
 
-  <!-- Milestone 3 -->
-  <g class="milestone">
+  <g class="milestone" role="button" tabindex="0" data-exp-target="exp-rajstudio" aria-label="Jump to MCA and Raj Studio experience">
     <rect x="406" y="186" width="144" height="76" rx="10" fill="#18181B"/>
     <rect x="402" y="182" width="144" height="76" rx="10" fill="#FEF3C7" stroke="#18181B" stroke-width="2.5"/>
     <circle cx="476" cy="165" r="9" fill="#FBBF24" stroke="#18181B" stroke-width="2.5"/>
@@ -81,18 +81,16 @@
     <text x="474" y="240" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10" fill="#3F3F46">RTU MCA • Print Design</text>
   </g>
 
-  <!-- Milestone 4 -->
-  <g class="milestone">
+  <g class="milestone" role="button" tabindex="0" data-exp-target="exp-teleperformance" aria-label="Jump to Teleperformance experience">
     <rect x="594" y="66" width="148" height="76" rx="10" fill="#18181B"/>
     <rect x="590" y="62" width="148" height="76" rx="10" fill="#D1FAE5" stroke="#18181B" stroke-width="2.5"/>
-    <circle cx="666" cy="170" r="9" fill="#059669" stroke="#18181B" stroke-width="2.5"/>
+    <circle cx="666" cy="170" r="9" fill="#047857" stroke="#18181B" stroke-width="2.5"/>
     <text x="664" y="84" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" fill="#065F46">2025 – 2026</text>
     <text x="664" y="102" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="12.5" font-weight="800" fill="#18181B">Teleperformance</text>
     <text x="664" y="120" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10" fill="#3F3F46">Ops BI &amp; Excel Automation</text>
   </g>
 
-  <!-- Milestone 5 -->
-  <g class="milestone">
+  <g class="milestone" role="button" tabindex="0" data-exp-target="projects" aria-label="Jump to 20 Public Repos">
     <rect x="784" y="186" width="146" height="76" rx="10" fill="#18181B"/>
     <rect x="780" y="182" width="146" height="76" rx="10" fill="#1D4ED8" stroke="#18181B" stroke-width="2.5"/>
     <circle cx="860" cy="155" r="10" fill="#FF5A36" stroke="#18181B" stroke-width="2.5"/>
