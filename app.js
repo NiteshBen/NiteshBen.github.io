@@ -14,15 +14,16 @@ const dialogStack = document.getElementById("dialog-stack");
 const dialogHighlights = document.getElementById("dialog-highlights");
 const dialogRepoLink = document.getElementById("dialog-repo-link");
 
-const resumeDialog = document.getElementById("resume-dialog");
-const openResumeBtn = document.getElementById("open-resume-btn");
 const motionToggle = document.getElementById("motion-toggle");
 const copyEmailBtn = document.getElementById("copy-email-btn");
 const copyStatus = document.getElementById("copy-status");
+const typedHeadline = document.getElementById("typed-headline");
+const typeCaret = document.getElementById("type-caret");
 
 let activeCategory = "all";
 let searchQuery = "";
 let motionPaused = false;
+let typingTimer = null;
 
 let supportsDisplayTransition;
 function canTransitionDisplay() {
@@ -77,7 +78,6 @@ function wireDialog(dialog) {
 }
 
 wireDialog(projectDialog);
-wireDialog(resumeDialog);
 
 function createProjectCard(project) {
   const card = document.createElement("article");
@@ -233,15 +233,93 @@ document.querySelectorAll("[data-patch-repo]").forEach((node) => {
   });
 });
 
-// Resume modal trigger
-openResumeBtn.addEventListener("click", () => {
-  resumeDialog.showModal();
-});
+// Typing animation for hero headline on page load
+const HEADLINE_SEGMENTS = [
+  { text: "Nitesh Beniwal \u2014 Designing ", className: "" },
+  { text: "Intelligent Systems", className: "ink-cobalt" },
+  { text: " & ", className: "" },
+  { text: "Visual Craft", className: "ink-tangerine" },
+];
+
+function renderFullHeadline() {
+  if (typingTimer) {
+    clearTimeout(typingTimer);
+    typingTimer = null;
+  }
+  if (!typedHeadline) return;
+  const nodes = HEADLINE_SEGMENTS.map((seg) => {
+    if (!seg.className) return document.createTextNode(seg.text);
+    const span = document.createElement("span");
+    span.className = seg.className;
+    span.textContent = seg.text;
+    return span;
+  });
+  typedHeadline.replaceChildren(...nodes);
+  typeCaret?.classList.add("is-done");
+}
+
+function startTypingAnimation() {
+  if (!typedHeadline) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || motionPaused) {
+    renderFullHeadline();
+    return;
+  }
+
+  typedHeadline.replaceChildren();
+  typeCaret?.classList.remove("is-done");
+
+  let segIdx = 0;
+  let charIdx = 0;
+  let currentEl = null;
+
+  const step = () => {
+    if (motionPaused) {
+      renderFullHeadline();
+      return;
+    }
+    if (segIdx >= HEADLINE_SEGMENTS.length) {
+      typingTimer = setTimeout(() => typeCaret?.classList.add("is-done"), 1100);
+      return;
+    }
+
+    const seg = HEADLINE_SEGMENTS[segIdx];
+    if (charIdx === 0) {
+      if (seg.className) {
+        currentEl = document.createElement("span");
+        currentEl.className = seg.className;
+        typedHeadline.appendChild(currentEl);
+      } else {
+        currentEl = document.createTextNode("");
+        typedHeadline.appendChild(currentEl);
+      }
+    }
+
+    charIdx += 1;
+    const slice = seg.text.slice(0, charIdx);
+    if (currentEl.nodeType === Node.TEXT_NODE) {
+      currentEl.textContent = slice;
+    } else {
+      currentEl.textContent = slice;
+    }
+
+    if (charIdx >= seg.text.length) {
+      segIdx += 1;
+      charIdx = 0;
+    }
+
+    typingTimer = setTimeout(step, 34);
+  };
+
+  typingTimer = setTimeout(step, 120);
+}
 
 // Global motion pause toggle (WCAG 2.2.2)
 motionToggle.addEventListener("click", () => {
   motionPaused = !motionPaused;
   document.body.classList.toggle("is-paused", motionPaused);
+  if (motionPaused) {
+    renderFullHeadline();
+  }
   document.querySelectorAll("svg").forEach((svg) => {
     if (typeof svg.pauseAnimations === "function") {
       motionPaused ? svg.pauseAnimations() : svg.unpauseAnimations();
@@ -261,4 +339,5 @@ copyEmailBtn.addEventListener("click", async () => {
   }
 });
 
+startTypingAnimation();
 renderProjects();
